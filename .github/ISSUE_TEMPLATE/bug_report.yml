@@ -1,0 +1,50 @@
+name: Bug report
+description: Report unexpected behavior or a reproducible defect in Elynt
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not post security vulnerabilities here; follow [SECURITY.md](https://github.com/imnbwd/elynt/security/policy). Redact credentials, private prompts, and personal data.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and checked the documentation.
+          required: true
+        - label: This report contains no secrets, sensitive data, or vulnerability exploit details.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Actual and expected behavior
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest reproducible scenario or a sequence of steps.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example (if applicable)
+      description: Use synthetic data only; the contents will be formatted as Python.
+      render: python
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Elynt version/commit:\nPython version:\nOS:\nProvider and SDK (if applicable):\nOptional extras:"
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Sanitized traceback or logs (optional)
+      description: Remove secrets, user content, and private data before sharing.
+      render: shell

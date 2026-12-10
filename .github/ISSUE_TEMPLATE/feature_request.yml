@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a focused improvement to Elynt
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Elynt is a small, embeddable single-agent runtime. Please start from a real use case rather than a proposed abstraction.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and reviewed the roadmap.
+          required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case and problem
+      description: What are you trying to achieve, and what cannot be done today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest useful change; include an example API if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Could existing provider, tool, skill, store, policy, or middleware extension points solve this?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility or security implications (optional)
+      description: Note new dependencies, breaking changes, or new trust boundaries if relevant.

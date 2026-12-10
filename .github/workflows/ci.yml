@@ -1,0 +1,70 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: false
+      - name: Set up Python
+        run: uv python install ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: uv sync --python ${{ matrix.python-version }} --extra sqlite --extra openai --extra dev
+      - name: Run tests
+        run: uv run --python ${{ matrix.python-version }} pytest
+      - name: Lint
+        run: uv run --python ${{ matrix.python-version }} ruff check .
+      - name: Type check
+        run: uv run --python ${{ matrix.python-version }} pyright src
+      - name: Build distributions
+        run: uv build
+
+
+  core-without-sqlite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: false
+      - name: Set up Python
+        run: uv python install "3.12"
+      - name: Build wheel
+        run: uv build
+      - name: Install core into a clean environment
+        run: |
+          uv venv --python "3.12" .venv-core
+          uv pip install --python .venv-core/bin/python dist/*.whl
+      - name: Verify core works without optional SQLite
+        run: .venv-core/bin/python tests/smoke_core_without_sqlite.py
+      - name: Run end-to-end offline example using the core-only wheel
+        run: .venv-core/bin/python examples/structured_release_agent.py
+
+  mcp-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: false
+      - name: Set up Python
+        run: uv python install "3.12"
+      - name: Install optional MCP dependencies
+        run: uv sync --python "3.12" --extra dev --extra mcp
+      - name: Test real MCP Python SDK
+        run: uv run --python "3.12" pytest tests/integration/test_mcp_sdk.py
